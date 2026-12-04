@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Контур · Мастерская карт</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="cities.css"></head>
+<body>
+<header><div class="brand">Контур<span>.</span></div><i></i><span class="mast">Картографическая лаборатория</span><span class="edition">D&D &nbsp;/&nbsp; ATLAS 01</span></header>
+<main><div class="intro"><div><div class="kicker"><b></b> ИНСТРУМЕНТЫ МАСТЕРА</div><h1>Мастерская карт</h1><p>Процедурный атлас рельефа, климата и речных систем.</p></div><button id="download" class="outline" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Скачать JSON</button></div>
+<div class="workspace"><section class="sheet"><div class="panelhead"><span class="eyebrow"><b></b> КАРТОГРАФИЧЕСКИЙ ЛИСТ</span><span class="id" id="sheetId">№ 74219</span></div>
+<div class="maparea"><div class="mapframe"><canvas id="canvas" tabindex="0" aria-label="Карта мира. Стрелки выбирают клетку."></canvas><div class="compass" aria-hidden="true">С<svg viewBox="0 0 30 43"><path fill="#f3e8cd" d="M15 1 4 38l11-8z"/><path fill="#23363a" stroke="#f3e8cd" stroke-width="1" d="m15 1 11 37-11-8z"/></svg></div></div></div>
+<div class="mapbar"><div class="tabs"><button class="active" id="terrain" aria-pressed="true">Рельеф</button><button id="climate" aria-pressed="false">Климат</button></div><div class="switches"><label><input id="citiesOn" type="checkbox" checked> Города</label><label><input id="rivers" type="checkbox" checked> Реки</label><label><input id="grid" type="checkbox"> Сетка</label></div></div>
+<div class="legend"><span class="eyebrow" id="legendtitle">ШКАЛА ВЫСОТ</span><div id="key"></div></div>
+<section class="gazette"><div class="panelhead"><span class="eyebrow"><b></b> УКАЗАТЕЛЬ ГОРОДОВ</span><span class="id" id="cityTotal"></span></div><div class="directory"><label for="citySelect">Город на карте</label><select id="citySelect"></select><div id="cityInfo" aria-live="polite"></div></div></section></section>
+<aside><div class="panelhead"><span class="eyebrow"><b></b> ПАРАМЕТРЫ МИРА</span><span class="id">CFG / 01</span></div><form id="form"><label for="seed">Ключ мира <small>SEED</small></label><div class="seedrow"><input id="seed" name="seed" type="text" inputmode="numeric" pattern="-?[0-9]+" value="74219" required><button type="button" id="random" title="Создать случайный мир" aria-label="Создать случайный мир"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.5 7.5h1m7 0h1m-5 4.5h1m-5 4.5h1m7 0h1" stroke-width="2.8"/></svg></button></div>
+<div class="profile"><label for="profile">Тип местности</label><select id="profile" name="terrain_type" aria-describedby="profileNote">
+<option value="balanced" data-note="Смешанный рельеф: низины, побережья и возвышенности.">Сбалансированный</option>
+<option value="mountains" data-note="Протяжённые хребты, крутые склоны и глубокие долины.">Горный пейзаж</option>
+<option value="archipelago" data-note="Группы островов разного размера, разделённые проливами.">Острова</option>
+<option value="plains" data-note="Пологие низины и мягкие перепады высот.">Равнины</option>
+<option value="plateaus" data-note="Плоские ступени нагорий с резкими уступами.">Плато</option>
+<option value="continent" data-note="Крупный массив суши в центре с морями по окраинам.">Материк</option>
+</select><div id="profileNote"></div></div>
+<div class="duo"><label>Ширина<input name="width" type="number" value="128" min="1" max="256" required></label><label>Высота<input name="height" type="number" value="80" min="1" max="256" required></label></div>
+<div class="rule"></div><label class="range">Масштаб рельефа <output>30</output><input name="scale" type="range" min="2" max="100" step="1" value="30"></label>
+<label class="range">Уровень моря <output>−0.08</output><input name="sea_level" type="range" min="-1" max="1" step=".01" value="-.08"></label>
+<label class="range">Мин. водосбор <output>32</output><input name="river_min_area" type="range" min="1" max="150" value="32"></label>
+<details><summary>Широтный диапазон</summary><div class="duo"><label>Север, °<input name="north" type="number" value="65" step="any" min="-90" max="90" required></label><label>Юг, °<input name="south" type="number" value="5" step="any" min="-90" max="90" required></label></div></details>
+<button id="build" class="primary">Построить карту <span>↗</span></button><div id="status" role="status"></div></form>
+<div class="panelhead cityhead"><span class="eyebrow"><b></b> РАССЕЛЕНИЕ</span><span class="id">CFG / 02</span></div>
+<form id="settle"><div class="duo"><label>Число городов<input name="city_count" type="number" value="12" min="0" max="128" required></label><label>Интервал, кл.<input name="city_spacing" type="number" value="8" min="1" max="256" required></label></div>
+<label for="citySeed">Ключ расселения <small>SEED</small></label><input name="city_seed" id="citySeed" type="text" inputmode="numeric" pattern="-?[0-9]+" placeholder="По ключу мира">
+<button class="outline" id="settleBtn">Разместить города</button><div id="settleStatus" role="status"></div></form></aside></div>
+<div class="record"><span class="eyebrow"><b></b> ИНСПЕКТОР КЛЕТКИ</span><span id="inspect">Наведите курсор или коснитесь карты</span></div>
+<footer><span>КОНТУР &nbsp;/&nbsp; ПОЛЕВОЙ АТЛАС</span><span id="stats"></span></footer></main>
+<script>window.endpoint="__PORT_5057__";</script><script src="preset.js"></script><script src="map.js"></script></body></html>

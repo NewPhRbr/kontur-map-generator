@@ -1,0 +1,24 @@
+services:
+  kontur:
+    build: .
+    image: kontur-atlas:latest
+    container_name: kontur
+    restart: unless-stopped
+    # Порт не публикуется на хосте: доступ идёт через обратный прокси в сети web.
+    # В Nginx Proxy Manager укажите Forward Hostname: kontur, Forward Port: 5000.
+    expose:
+      - "5000"
+    networks:
+      - web
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+networks:
+  web:
+    external: true
+    name: web
